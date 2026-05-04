@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head> <center>NOTES</center>
+<title>Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* 🌑 DARK NOTES BACKGROUND */
+    background:
+    linear-gradient(rgba(10,10,15,0.75), rgba(10,10,15,0.75)),
+    url("https://images.unsplash.com/photo-1517842645767-c639042777db") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Center Container */
+.container {
+    width: 320px;
+    margin: 100px auto;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Inputs */
+input, button {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Focus Effect */
+input:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+/* Button */
+button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3d9442;
+}
+
+/* Heading */
+h2{
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Register Link */
+a{
+    display: inline-block;
+    margin-top: 10px;
+    color: #4CAF50;
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<form method="POST">
+    {% csrf_token %}
+
+    <h2>Login</h2>
+
+    <input type="text" name="username" placeholder="Username">
+    <input type="password" name="password" placeholder="Password">
+
+    <button>Login</button>
+
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <a href="{% url 'register' %}">Register</a>
+</form>
+</div>
+
+</body>
+</html>
